@@ -1,0 +1,44 @@
+[package]
+name = "kaer-engine"
+description = "Kaer Studio engine: sessions, the tool catalog and its handlers, scene cache and commits, events, jobs, reviews, skills, external MCP servers and the built-in assistant."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[features]
+# Development gates for Phase 2 (removed once every handler lands).
+wip-scene = []
+wip-art = []
+wip-media = []
+wip-ext = []
+
+[dependencies]
+kaer-core.workspace = true
+kaer-store.workspace = true
+kaer-render.workspace = true
+kaer-export.workspace = true
+kaer-skills.workspace = true
+kaer-mcp.workspace = true
+kaer-agent.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+resvg.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+parking_lot.workspace = true
+indexmap.workspace = true
+lru.workspace = true
+base64.workspace = true
+blake3.workspace = true
+fastrand.workspace = true
+rayon.workspace = true
+image.workspace = true
+tracing.workspace = true
+async-trait.workspace = true
+reqwest.workspace = true
+mime_guess.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

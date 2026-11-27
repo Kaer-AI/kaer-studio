@@ -1,0 +1,40 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Kaer Studio",
+  "version": "0.1.0",
+  "identifier": "ai.kaer.studio",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "public.app-category.graphics-design",
+    "shortDescription": "A creative studio built for AI agents.",
+    "longDescription": "Kaer Studio is an open-source desktop studio for painting, illustration, storyboards and anime shorts, built for AI agents: agents drive it over MCP with the same tools the app gives the person.",
+    "copyright": "© Kaer Studio contributors",
+    "license": "MIT OR Apache-2.0",
+    "publisher": "Kaer Studio contributors",
+    "homepage": "https://github.com/kaer-ai/kaer-studio",
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    }
+  }
+}

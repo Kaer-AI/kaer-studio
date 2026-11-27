@@ -1,0 +1,126 @@
+/* Kitchen: every primitive in both themes, for visual review. */
+
+.kitchen {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-app);
+}
+
+.kitchen__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s12);
+  padding: var(--s16) var(--s24) var(--s12);
+}
+
+.kitchen__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+}
+
+.kitchen__sub {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.kitchen__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+}
+
+.kitchen__col {
+  min-width: 0;
+  padding: var(--s16) var(--s24) 64px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.kitchen__col + .kitchen__col {
+  border-left: 1px solid var(--border);
+}
+
+.kitchen__theme {
+  font-size: var(--fs-11);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: var(--s8);
+}
+
+.ks {
+  padding: var(--s16) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ks__title {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: var(--s12);
+}
+
+.ks__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s8);
+}
+
+.ks__row + .ks__row {
+  margin-top: var(--s12);
+}
+
+.ks__grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s12);
+}
+
+.ks__icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 2px;
+}
+
+.ks__icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s6);
+  padding: var(--s8) 2px;
+  border-radius: var(--r2);
+  color: var(--text);
+}
+
+.ks__icon:hover {
+  background: var(--hover);
+}
+
+.ks__icon span {
+  font-size: 9.5px;
+  color: var(--text-3);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ks__box {
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.ks__ctx {
+  display: grid;
+  place-items: center;
+  height: 72px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r3);
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}

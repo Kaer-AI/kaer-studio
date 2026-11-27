@@ -1,0 +1,24 @@
+[package]
+name = "kaer-export"
+description = "Kaer Studio export: encoders, ffmpeg pipelines, film assembly and jobs."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+kaer-core.workspace = true
+kaer-render.workspace = true
+image.workspace = true
+gif.workspace = true
+png.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+fastrand.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

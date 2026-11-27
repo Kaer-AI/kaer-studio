@@ -1,0 +1,231 @@
+/* Layers pane (left). 26 px rows: eye, lock, indent, twisty, glyph, name, agent dot.
+   Row height (--lyr-row-h) and top padding (--lyr-top) come from LayersPane.tsx
+   (ROW_H, TOP_PAD), which windows the rows with the same numbers. */
+
+.lyr-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.lyr-center {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 120px;
+}
+
+.lyr-count {
+  font-size: var(--fs-11);
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.lyr-tree {
+  flex: 1;
+  min-height: 100%;
+  padding: var(--lyr-top) var(--s4) var(--s24);
+}
+
+.lyr-tree[data-drop-end]::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin: 0 var(--s8);
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.lyr-row {
+  --depth: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  height: var(--lyr-row-h);
+  padding-right: var(--s8);
+  border-radius: var(--r1);
+  font-size: var(--fs-12);
+  color: var(--text);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.lyr-row[role="treeitem"]:hover {
+  background: var(--hover);
+}
+
+.lyr-row[data-selected] {
+  background: var(--accent-soft);
+}
+
+.lyr-row[data-selected]:hover {
+  background: var(--accent-soft);
+}
+
+.lyr-row:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: -1.5px;
+}
+
+.lyr-row[data-hidden] .lyr-name,
+.lyr-row[data-hidden] .lyr-glyph {
+  color: var(--text-3);
+}
+
+/* drop indicators */
+.lyr-row[data-drop="before"]::before,
+.lyr-row[data-drop="after"]::before {
+  content: "";
+  position: absolute;
+  left: calc(44px + var(--depth) * 12px);
+  right: var(--s4);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.lyr-row[data-drop="before"]::before {
+  top: -1px;
+}
+
+.lyr-row[data-drop="after"]::before {
+  bottom: -1px;
+}
+
+.lyr-row[data-drop="inside"] {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.lyr-row__lead {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 40px;
+}
+
+.lyr-row__indent {
+  flex: none;
+  width: calc(var(--depth) * 12px);
+}
+
+.lyr-btn {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r1);
+  color: var(--text-3);
+}
+
+.lyr-btn:hover {
+  background: var(--active);
+  color: var(--text);
+}
+
+.lyr-btn[data-on] {
+  color: var(--text);
+}
+
+.lyr-btn--lock {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.lyr-row:hover .lyr-btn--lock,
+.lyr-row:focus-visible .lyr-btn--lock,
+.lyr-btn--lock[data-on] {
+  opacity: 1;
+}
+
+.lyr-twisty {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 14px;
+  height: 20px;
+  color: var(--text-3);
+}
+
+.lyr-twisty:hover {
+  color: var(--text);
+}
+
+.lyr-glyph {
+  color: var(--text-2);
+}
+
+.lyr-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.lyr-agent {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.lyr-rename {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--accent);
+  border-radius: var(--r1);
+  background: var(--panel);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  font-size: var(--fs-12);
+  outline: none;
+}
+
+/* paint layer cels sub-row (row height like every row: the window math needs one) */
+.lyr-row--cels {
+  color: var(--text-3);
+}
+
+.lyr-row--cels .lyr-row__indent {
+  width: calc(var(--depth) * 12px + 18px);
+}
+
+.lyr-cels {
+  flex: none;
+  font-size: var(--fs-11);
+  white-space: nowrap;
+}
+
+/* The step buttons give way (clipped at the row's end in deep groups); the count never wraps. */
+.lyr-cels__step {
+  display: inline-flex;
+  min-width: 0;
+  overflow: hidden;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.lyr-row--cels:hover .lyr-cels__step,
+.lyr-row--cels:focus-within .lyr-cels__step {
+  opacity: 1;
+}
+
+/* filter */
+
+.lyr-filter {
+  flex: none;
+  padding: var(--s6) var(--s8);
+  border-bottom: 1px solid var(--border);
+}
+
+.lyr-filter__count {
+  flex: none;
+  padding-right: var(--s6);
+  font-size: var(--fs-11);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* A group shown only because it holds matches. */
+.lyr-row[data-match="context"] .lyr-name {
+  color: var(--text-3);
+}

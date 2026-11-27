@@ -1,0 +1,16 @@
+[package]
+name = "kaer-core"
+description = "Kaer Studio core: scene model, edit operations, history and animation evaluation (pure, no IO)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+indexmap.workspace = true
+fastrand.workspace = true
+svgtypes.workspace = true

@@ -1,0 +1,30 @@
+{
+  "name": "30-60 s anime short",
+  "fps": 24,
+  "total_frames": 936,
+  "usage": "Send each entry of shots as a scene tool call in order (each one opens the new shot). Replace bracketed text with your story. Durations are in frames at 24 fps.",
+  "shots": [
+    { "action": "create", "name": "Shot 01 hook", "kind": "shot", "duration": 96,
+      "shot": { "number": "1", "action": "[Location] at [time]. Establish the world with one striking image that raises a question.", "camera": "EWS, eye level, slow pan or push in 1.0 to 1.08", "notes": "beat: hook. long hold, ambient sound", "status": "todo" } },
+    { "action": "create", "name": "Shot 02 intro", "kind": "shot", "duration": 96,
+      "shot": { "number": "2", "action": "[Hero] enters or is revealed doing something that shows who they are.", "camera": "WS, eye level, static", "notes": "beat: setup. set the line of action and screen direction here", "status": "todo" } },
+    { "action": "create", "name": "Shot 03 want", "kind": "shot", "duration": 72,
+      "shot": { "number": "3", "action": "[Hero] shows what they want: a look, a gesture, an object.", "camera": "MS, eye level, slight push in", "notes": "beat: setup", "status": "todo" } },
+    { "action": "create", "name": "Shot 04 problem", "kind": "shot", "duration": 60,
+      "shot": { "number": "4", "action": "[Hero] reacts as the problem appears.", "dialogue": "[HERO]: [short line, 2-5 words]", "camera": "CU, eye level, static", "notes": "beat: turn. lip-sync + blink", "status": "todo" } },
+    { "action": "create", "name": "Shot 05 object", "kind": "shot", "duration": 48,
+      "shot": { "number": "5", "action": "Insert of the [object / clock / ticket] that defines the stakes.", "camera": "INS, high angle, static", "notes": "beat: turn", "status": "todo" } },
+    { "action": "create", "name": "Shot 06 attempt", "kind": "shot", "duration": 72,
+      "shot": { "number": "6", "action": "[Hero] sets off. Movement keeps the screen direction from shot 2.", "camera": "WS, eye level, follow pan", "notes": "beat: push. parallax layers", "status": "todo" } },
+    { "action": "create", "name": "Shot 07 faster", "kind": "shot", "duration": 36,
+      "shot": { "number": "7", "action": "Closer and faster: feet, breath, obstacle.", "camera": "MS, low angle, speed lines", "notes": "beat: push. run cycle on twos", "status": "todo" } },
+    { "action": "create", "name": "Shot 08 climax", "kind": "shot", "duration": 48,
+      "shot": { "number": "8", "action": "The peak moment: the jump, the catch, the hit.", "camera": "FS, low angle, shake on impact", "notes": "beat: climax. impact frame + flash + shake", "status": "todo" } },
+    { "action": "create", "name": "Shot 09 emotion", "kind": "shot", "duration": 120,
+      "shot": { "number": "9", "action": "[Hero]'s face as the result lands. Hold.", "dialogue": "[HERO]: [the key line]", "camera": "CU, eye level, very slow push in", "notes": "beat: resolution. moving hold, blinks", "status": "todo" } },
+    { "action": "create", "name": "Shot 10 result", "kind": "shot", "duration": 144,
+      "shot": { "number": "10", "action": "Wide view of the result: the world changed a little.", "camera": "WS, high angle, slow pull out", "notes": "beat: resolution. warmest colour of the film", "status": "todo" } },
+    { "action": "create", "name": "Shot 11 button", "kind": "shot", "duration": 144,
+      "shot": { "number": "11", "action": "A final small beat (a smile, a joke), then the title card.", "camera": "MS then title card, static", "notes": "beat: button. title fades in at frame 72", "status": "todo" } }
+  ]
+}

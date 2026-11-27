@@ -1,0 +1,772 @@
+/* Board area: storyboard grid, detail pane, stills shelf, film strip. */
+
+.bd {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+}
+
+.bd > .k-split {
+  height: 100%;
+}
+
+.bd-scroll {
+  height: 100%;
+}
+
+.bd-page {
+  padding: var(--s16) var(--s24) var(--s24);
+}
+
+.bd-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s12);
+  margin-bottom: var(--s16);
+}
+
+.bd-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-display);
+  line-height: 1.1;
+}
+
+.bd-spacer {
+  flex: 1;
+}
+
+.bd-dim {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.bd-error {
+  font-size: var(--fs-12);
+  color: var(--danger);
+}
+
+.bd-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s6);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: var(--s8);
+}
+
+/* ------------------------------------------------------------ grid */
+
+.bd-grid,
+.bd-skeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
+  gap: var(--s16) var(--s12);
+  outline: none;
+}
+
+.bd-skeleton__card {
+  aspect-ratio: 16 / 11;
+  border-radius: var(--r3);
+  background: var(--sunken);
+}
+
+.bd-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+  padding: var(--s4);
+  border-radius: var(--r3);
+  cursor: default;
+  outline: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.bd-card:hover {
+  background: var(--hover);
+}
+
+.bd-card[data-selected] {
+  background: var(--accent-soft);
+}
+
+.bd-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.bd-card[data-dragging] {
+  opacity: 0.45;
+}
+
+.bd-card[data-drop]::before {
+  content: "";
+  position: absolute;
+  top: var(--s4);
+  bottom: var(--s4);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.bd-card[data-drop="before"]::before {
+  left: -7px;
+}
+
+.bd-card[data-drop="after"]::before {
+  right: -7px;
+}
+
+.bd-card__thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r2);
+  overflow: hidden;
+  background: var(--stage);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.bd-card[data-selected] .bd-card__thumb {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.bd-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bd-thumb--none {
+  display: grid;
+  place-items: center;
+  color: var(--text-3);
+}
+
+.bd-card__num {
+  position: absolute;
+  top: var(--s4);
+  left: var(--s4);
+  padding: 1px 5px;
+  border-radius: var(--r1);
+  font-size: var(--fs-10);
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: var(--shadow-tip);
+}
+
+.bd-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  min-width: 0;
+  padding: 0 var(--s2);
+  font-size: var(--fs-12);
+}
+
+.bd-card__title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.bd-card__dur {
+  font-size: var(--fs-11);
+  color: var(--text-3);
+}
+
+/* ------------------------------------------------------------ stills */
+
+.bd-stills {
+  margin-top: var(--s24);
+  padding-top: var(--s12);
+  border-top: 1px solid var(--border);
+}
+
+.bd-stills__row {
+  list-style: none;
+  display: flex;
+  gap: var(--s12);
+  overflow-x: auto;
+  padding-bottom: var(--s4);
+}
+
+.bd-still {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  width: 132px;
+  padding: var(--s4);
+  border-radius: var(--r3);
+  text-align: left;
+}
+
+.bd-still:hover {
+  background: var(--hover);
+}
+
+.bd-still:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.bd-still__thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r2);
+  overflow: hidden;
+  background: var(--stage);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.bd-still__name {
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.bd-still__sub {
+  font-size: var(--fs-10);
+  color: var(--text-3);
+}
+
+/* ------------------------------------------------------------ detail */
+
+.bd-detail-pane {
+  border-left: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.bd-detail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.bd-detail__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s12);
+  padding: var(--s12);
+}
+
+.bd-detail__thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r2);
+  overflow: hidden;
+  background: var(--stage);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  cursor: pointer;
+}
+
+.bd-detail__thumb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.bd-detail__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s8);
+}
+
+.bd-detail__loading {
+  display: grid;
+  place-items: center;
+  padding: var(--s24) 0;
+}
+
+.bd-kv {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--s6) var(--s12);
+  font-size: var(--fs-12);
+}
+
+.bd-kv > dt {
+  color: var(--text-3);
+}
+
+.bd-kv > dd {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------ film strip */
+
+.bd-film-pane {
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.bd-film {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.bd-film__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s12);
+  height: 40px;
+  flex: none;
+  padding: 0 var(--s12) 0 var(--s16);
+  border-bottom: 1px solid var(--border);
+}
+
+.bd-film__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s6);
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.bd-film__runtime {
+  font-size: var(--fs-13);
+}
+
+.bd-film__tracks {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+  padding: var(--s8) var(--s16);
+}
+
+.bd-film__shots {
+  display: flex;
+  gap: 2px;
+  height: 36px;
+  flex: none;
+}
+
+.bd-film__empty {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 var(--s8);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r2);
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.bd-seg {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  min-width: 6px;
+  padding: 0 var(--s6);
+  overflow: hidden;
+  border-radius: var(--r1);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-size: var(--fs-11);
+  color: var(--text-2);
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.bd-seg:hover {
+  background: var(--active);
+}
+
+.bd-seg[data-selected] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.bd-seg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.bd-seg .mono {
+  font-size: var(--fs-10);
+  color: var(--text-3);
+}
+
+/* The shot's poster frame at the head of its segment (film-strip look); hidden when the segment is too narrow to read. */
+.bd-seg__thumb {
+  flex: none;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  margin-left: calc(-1 * var(--s6));
+  object-fit: cover;
+  border-radius: var(--r1) 0 0 var(--r1);
+  background: var(--panel);
+  opacity: 0.9;
+}
+
+.bd-seg[data-selected] .bd-seg__thumb {
+  opacity: 1;
+}
+
+.bd-lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Focus lands here when the focused clip is removed. */
+.bd-lanes:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Library audio in the Add audio menu: the list scrolls, Upload stays in view. */
+.bd-menu-scroll {
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bd-lane {
+  position: relative;
+  height: 26px;
+  border-radius: var(--r1);
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--hairline) calc(10% - 1px) 10%);
+}
+
+.bd-lane--empty {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--s8);
+  border: 1px dashed var(--border);
+  background: none;
+}
+
+.bd-clip {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  padding: 0 var(--s6);
+  overflow: hidden;
+  border-radius: var(--r1);
+  background: color-mix(in srgb, var(--accent) 22%, var(--panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  font-size: var(--fs-11);
+  color: var(--text);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+/* Waveform behind the clip's name (the name and gain stay on top). */
+.bd-clip__wave {
+  position: absolute;
+  inset: 3px 0;
+  width: 100%;
+  height: calc(100% - 6px);
+  fill: color-mix(in srgb, var(--accent) 45%, transparent);
+  pointer-events: none;
+}
+
+.bd-clip > :not(.bd-clip__wave) {
+  position: relative;
+  text-shadow:
+    0 0 3px var(--panel),
+    0 0 6px var(--panel);
+}
+
+.bd-clip[data-open] {
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
+  mask-image: linear-gradient(90deg, #000 70%, transparent);
+}
+
+.bd-clip[data-selected] {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.bd-clip[data-dragging] {
+  cursor: grabbing;
+  z-index: 1;
+}
+
+.bd-clip:focus-visible {
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    0 0 0 2px var(--accent-soft);
+}
+
+.bd-clip__name {
+  min-width: 0;
+}
+
+.bd-clip__gain,
+.bd-clip__tc {
+  font-size: var(--fs-10);
+  color: var(--text-2);
+}
+
+.bd-clipbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  height: 36px;
+  flex: none;
+  padding: 0 var(--s12) 0 var(--s16);
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-12);
+}
+
+.bd-clipbar .k-num {
+  width: 88px;
+}
+
+.bd-clipbar__name {
+  max-width: 200px;
+  font-weight: 500;
+}
+
+.bd-export {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s6);
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  min-width: 0;
+}
+
+.bd-export--err {
+  color: var(--danger);
+  max-width: 280px;
+}
+
+.bd-film-error {
+  position: absolute;
+  top: var(--s8);
+  right: var(--s16);
+  padding: var(--s4) var(--s8);
+  border-radius: var(--r2);
+  background: var(--warn-soft);
+  font-size: var(--fs-11);
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+/* Transparent wrapper that catches a number field's blur / Enter to flush its commit. */
+.bd-commit {
+  display: contents;
+}
+
+/* ------------------------------------------------------------ film preview */
+
+.fp-scrim {
+  padding: var(--s16);
+}
+
+.fp {
+  display: flex;
+  flex-direction: column;
+  /* Definite sizes: the screen is fitted to what the stage leaves. */
+  width: min(1440px, calc(100vw - 32px));
+  height: min(920px, calc(100vh - 32px));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r4);
+  background: var(--raised);
+  box-shadow: var(--shadow-sheet);
+  outline: none;
+}
+
+.fp__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  height: 40px;
+  padding: 0 var(--s8) 0 var(--s12);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.fp__title {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.fp__shot {
+  min-width: 0;
+  color: var(--text-2);
+}
+
+.fp__shot .mono {
+  color: var(--text-3);
+  margin-right: var(--s4);
+}
+
+.fp__spacer {
+  flex: 1;
+}
+
+.fp__keys,
+.fp__dim {
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  white-space: nowrap;
+}
+
+.fp__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  margin: var(--s12);
+  outline: none;
+}
+
+.fp__screen {
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+  border-radius: var(--r2);
+  background: var(--stage);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.fp__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.fp__wait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s8);
+  background: color-mix(in srgb, var(--stage) 70%, transparent);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.fp__wait--error {
+  color: var(--danger);
+}
+
+.fp__sub {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  max-width: 80%;
+  transform: translateX(-50%);
+  padding: 0.2em 0.6em;
+  border-radius: var(--r1);
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: clamp(12px, 2.4cqh, 22px);
+  line-height: 1.35;
+  text-align: center;
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+.fp__bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+  padding: var(--s8) var(--s12) var(--s12);
+  border-top: 1px solid var(--border);
+}
+
+.fp__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.fp__tc {
+  margin-left: var(--s8);
+  color: var(--text);
+  font-size: var(--fs-12);
+}
+
+.fp__track {
+  position: relative;
+  height: 40px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.fp__shots {
+  position: absolute;
+  inset: 0 0 10px;
+}
+
+.fp__seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  overflow: hidden;
+  padding: 0 var(--s4);
+  border-radius: var(--r1);
+  background: var(--sunken);
+  box-shadow: inset -1px 0 0 var(--border-strong);
+  font-size: var(--fs-11);
+  color: var(--text-2);
+}
+
+.fp__seg[data-alt] {
+  background: var(--active);
+}
+
+.fp__seg-n {
+  color: var(--text-3);
+}
+
+.fp__seg-name {
+  min-width: 0;
+}
+
+.fp__audio {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+}
+
+.fp__clip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.fp__head-line {
+  position: absolute;
+  top: -4px;
+  bottom: -2px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--accent);
+  pointer-events: none;
+}

@@ -1,0 +1,545 @@
+/* Studio stage: artboard, scene SVG, overlay, cursors, states. Tokens only. */
+
+.st-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background-image: radial-gradient(circle, var(--border-strong) 0.9px, transparent 1.3px);
+  background-size: 16px 16px;
+  contain: strict;
+}
+
+.st-root:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* Artboard backing (paper) under the scene, hairline edge above it. */
+.st-artboard,
+.st-artboard-edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.st-artboard {
+  z-index: 0;
+  background: var(--bg);
+  box-shadow: 0 1px 3px var(--hairline);
+}
+
+.st-artboard-edge {
+  z-index: 4;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+/* Safe areas: action safe (90%), title safe (80%) and a centre mark. */
+.st-artboard-edge[data-guides] {
+  background:
+    linear-gradient(var(--accent), var(--accent)) center / 1px 14px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) center / 14px 1px no-repeat;
+}
+
+.st-artboard-edge[data-guides]::before,
+.st-artboard-edge[data-guides]::after {
+  content: "";
+  position: absolute;
+  border: 1px dashed var(--accent);
+  pointer-events: none;
+}
+
+.st-artboard-edge[data-guides]::before {
+  inset: 5%;
+  opacity: 0.7;
+}
+
+.st-artboard-edge[data-guides]::after {
+  inset: 10%;
+  opacity: 0.45;
+}
+
+.st-scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 2;
+}
+
+.st-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+
+/* The global reset caps media at max-width: 100%; stage layers sit in
+   zero-size positioned hosts and are sized inline, so lift the cap. */
+.st-root svg,
+.st-root img,
+.st-root canvas {
+  max-width: none;
+}
+
+/* Onion skin: ghosts over an opaque frame, under a transparent one. */
+.st-onion {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.32; /* the layer sets the person's strength inline */
+}
+
+.st-onion[data-under] {
+  z-index: 1;
+}
+
+.st-onion__frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.st-onion__frame .st-svg {
+  pointer-events: none;
+}
+
+.st-brush-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- overlay */
+
+.st-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.st-ov-sel,
+.st-ov-sub,
+.st-ov-hover,
+.st-ov-group,
+.st-ov-marquee,
+.st-ov-zoom,
+.st-ov-pen,
+.st-ov-rubber,
+.st-ov-tangent,
+.st-ov-flash {
+  fill: none;
+  stroke-width: 1;
+  shape-rendering: geometricPrecision;
+}
+
+.st-ov-sel {
+  stroke: var(--accent);
+}
+
+/* Layout view: the world shows past the artboard; the camera's frame sits over it. */
+.st-root[data-layout] .st-svg {
+  overflow: visible;
+}
+
+.st-root[data-layout] .st-artboard-edge[data-guides]::before,
+.st-root[data-layout] .st-artboard-edge[data-guides]::after {
+  display: none;
+}
+
+.st-ov-cam-mask {
+  fill: var(--bg);
+  fill-opacity: 0.55;
+}
+
+.st-ov-cam {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.st-ov-cam-centre {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-opacity: 0.8;
+}
+
+.st-ov-cam-label {
+  fill: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.st-ov-sub {
+  stroke: var(--accent);
+  stroke-opacity: 0.45;
+}
+
+.st-ov-hover {
+  stroke: var(--accent);
+  stroke-opacity: 0.75;
+}
+
+.st-ov-group {
+  stroke: var(--text-3);
+  stroke-dasharray: 4 3;
+}
+
+.st-ov-handle {
+  fill: var(--panel);
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.st-ov-marquee {
+  fill: var(--accent-soft);
+  fill-opacity: 0.55;
+  stroke: var(--accent);
+}
+
+.st-ov-zoom {
+  stroke: var(--text-2);
+  stroke-dasharray: 3 3;
+}
+
+.st-ov-pen {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.st-ov-rubber {
+  stroke: var(--accent);
+  stroke-dasharray: 3 3;
+  stroke-opacity: 0.8;
+}
+
+.st-ov-tangent {
+  stroke: var(--accent);
+  stroke-opacity: 0.6;
+}
+
+.st-ov-knob {
+  fill: var(--panel);
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.st-ov-anchor {
+  fill: var(--panel);
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.st-ov-anchor[data-first] {
+  fill: var(--accent);
+}
+
+.st-ov-flash {
+  animation: st-flash 600ms var(--ease) forwards;
+}
+
+@keyframes st-flash {
+  from {
+    stroke-opacity: 1;
+  }
+  to {
+    stroke-opacity: 0;
+  }
+}
+
+.st-brush-ring {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+  stroke-opacity: 0.85;
+}
+
+.st-brush-ring--outer {
+  stroke: var(--bg);
+  stroke-width: 3;
+  stroke-opacity: 0.7;
+}
+
+.st-brush-dot {
+  fill: var(--text);
+}
+
+/* ---------------------------------------------------------------- agent cursors */
+
+.st-cursors {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.st-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  transition:
+    transform var(--dur) var(--ease),
+    opacity 400ms var(--ease);
+  will-change: transform;
+}
+
+.st-cursor[data-idle] {
+  opacity: 0;
+}
+
+.st-cursor__arrow {
+  fill: var(--agent);
+  stroke: var(--bg);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.st-cursor__name {
+  margin: 12px 0 0 -2px;
+  padding: 1px 6px;
+  border-radius: var(--r1);
+  background: var(--agent);
+  color: var(--bg);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- readout, text, offer */
+
+.st-readout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 8;
+  padding: 1px 6px;
+  border-radius: var(--r1);
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--fs-11);
+  line-height: 18px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.st-text {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 8;
+  transform-origin: 0 0;
+}
+
+.st-text__input {
+  min-width: 0.6em;
+  margin-top: -0.17em;
+  white-space: pre;
+  outline: calc(1px * var(--inv, 1)) solid var(--accent);
+  outline-offset: calc(3px * var(--inv, 1));
+  caret-color: var(--accent);
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.st-text__input[data-align="middle"] {
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.st-text__input[data-align="end"] {
+  transform: translateX(-100%);
+  text-align: right;
+}
+
+.st-offer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+  max-width: 300px;
+  padding: var(--s8) var(--s8) var(--s8) var(--s12);
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  background: var(--raised);
+  box-shadow: var(--shadow-raised);
+  pointer-events: auto;
+}
+
+.st-offer__text {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+.st-offer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+}
+
+/* ---------------------------------------------------------------- banners, hints */
+
+.st-banner,
+.st-hint {
+  position: absolute;
+  top: var(--s12);
+  left: 50%;
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s8);
+  max-width: min(520px, calc(100% - 160px));
+  transform: translateX(-50%);
+  padding: 0 var(--s8) 0 var(--s12);
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--raised);
+  box-shadow: var(--shadow-raised);
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+.st-banner {
+  color: var(--danger);
+}
+
+.st-hint {
+  padding: 0 var(--s12);
+  pointer-events: none;
+}
+
+.st-root[data-dropping]::after {
+  content: "";
+  position: absolute;
+  inset: var(--s8);
+  z-index: 10;
+  border: 1px dashed var(--accent);
+  border-radius: var(--r3);
+  background: var(--accent-soft);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- corner chrome */
+
+.st-corner {
+  position: absolute;
+  left: var(--s12);
+  bottom: var(--s12);
+  z-index: var(--z-raised);
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+}
+
+.st-zoom__btn,
+.st-layout-chip,
+.st-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s4);
+  height: 24px;
+  padding: 0 var(--s6) 0 var(--s8);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  background: var(--panel);
+  color: var(--text-2);
+  font-size: var(--fs-11);
+  cursor: pointer;
+}
+
+.st-zoom__btn:hover,
+.st-zoom__btn[aria-expanded="true"] {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.st-layout-chip {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.st-layout-chip:hover {
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--hover));
+}
+
+.st-zoom__btn:focus-visible,
+.st-layout-chip:focus-visible,
+.st-status:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.st-status {
+  cursor: default;
+  padding: 0 var(--s6);
+}
+
+button.st-status {
+  cursor: pointer;
+  max-width: 220px;
+}
+
+.st-status[data-tone="danger"] {
+  color: var(--danger);
+  border-color: var(--danger-soft);
+}
+
+.st-status__action {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- states */
+
+.st-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s12);
+}
+
+.st-state__line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s6);
+  margin: 0;
+  max-width: 480px;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+.st-state__line svg {
+  flex: none;
+  color: var(--danger);
+}

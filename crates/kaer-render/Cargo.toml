@@ -1,0 +1,23 @@
+[package]
+name = "kaer-render"
+description = "Kaer Studio rendering: scene to SVG, rasterisation, geometry, contact sheets and the paint engine."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+kaer-core.workspace = true
+resvg.workspace = true
+image.workspace = true
+png.workspace = true
+parking_lot.workspace = true
+lru.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+base64.workspace = true
+blake3.workspace = true
+fastrand.workspace = true

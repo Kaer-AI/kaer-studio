@@ -1,0 +1,68 @@
+/* Top-bar Export popover (shell/ExportMenu.tsx). */
+
+.xm {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+}
+
+.xm__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+  padding: var(--s12);
+}
+
+.xm .k-field[data-inline] {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--s8);
+  row-gap: var(--s4);
+}
+
+.xm .k-field[data-inline] > .k-field__hint,
+.xm .k-field[data-inline] > .k-field__error {
+  grid-column: 2;
+  font-size: var(--fs-11);
+}
+
+.xm__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  min-width: 0;
+}
+
+.xm__row > .k-num {
+  width: 72px;
+  flex: none;
+}
+
+.xm__row > .k-select,
+.xm__row > button {
+  flex: 1;
+  min-width: 0;
+}
+
+.xm__dash {
+  color: var(--text-3);
+}
+
+.xm__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  padding: var(--s8) var(--s8) var(--s8) var(--s12);
+  border-top: 1px solid var(--border);
+}
+
+.xm__note {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-11);
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

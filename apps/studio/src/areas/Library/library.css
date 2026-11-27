@@ -1,0 +1,318 @@
+/* Library area: tabs bar, card grids, palettes, drop overlay. */
+
+.lb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.lb-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  height: 40px;
+  flex: none;
+  padding: 0 var(--s12) 0 var(--s16);
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.lb-bar .k-tabs {
+  align-self: stretch;
+}
+
+.lb-spacer {
+  flex: 1;
+}
+
+.lb-search {
+  width: 220px;
+}
+
+.lb-subbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s12);
+  padding: var(--s8) var(--s16);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+.lb-dim {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.lb-body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--s16);
+  outline: none;
+}
+
+.lb-center {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+}
+
+/* ------------------------------------------------------------ cards */
+
+.lb-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--s12);
+}
+
+.lb-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  background: var(--panel);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.lb-card:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.lb-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.lb-card:disabled {
+  cursor: default;
+}
+
+.lb-card--static {
+  cursor: grab;
+}
+
+.lb-card__thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-3);
+  overflow: hidden;
+}
+
+/* Fill the 4:3 box and letterbox inside it, so tall pieces (a standing
+   character) show whole. A percentage max-height on a grid item is not
+   reliable in WebKit, which cropped them. */
+.lb-card__thumb > img {
+  position: absolute;
+  inset: var(--s6);
+  width: calc(100% - 2 * var(--s6));
+  height: calc(100% - 2 * var(--s6));
+  object-fit: contain;
+}
+
+.lb-card__thumb--media {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s8);
+  padding: var(--s8);
+  background: var(--sunken);
+}
+
+.lb-card__thumb--media video {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lb-card__thumb--media audio {
+  width: 100%;
+  height: 28px;
+}
+
+.lb-checker {
+  background-color: var(--checker-a);
+  background-image:
+    linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-b) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+  background-size: 10px 10px;
+  background-position:
+    0 0,
+    0 5px,
+    5px -5px,
+    -5px 0;
+}
+
+.lb-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s6) var(--s8) var(--s8);
+  min-width: 0;
+}
+
+.lb-card__name {
+  font-size: var(--fs-12);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.lb-card__sub {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  min-width: 0;
+  font-size: var(--fs-11);
+  color: var(--text-3);
+}
+
+/* The size never truncates; the tags give way first. */
+.lb-card__size {
+  flex: none;
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------ palettes */
+
+.lb-palettes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s12);
+  max-width: 880px;
+}
+
+.lb-palette {
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  padding: var(--s8) var(--s8) var(--s12);
+  background: var(--panel);
+}
+
+.lb-palette__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  margin-bottom: var(--s8);
+}
+
+.lb-palette__name {
+  flex: 1;
+  max-width: 280px;
+}
+
+.lb-palette__name input {
+  font-weight: 500;
+}
+
+.lb-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: var(--s6);
+}
+
+.lb-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s2);
+  border-radius: var(--r2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lb-swatch:hover {
+  background: var(--hover);
+}
+
+.lb-swatch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.lb-swatch[data-active] {
+  background: var(--active);
+}
+
+.lb-swatch__chip {
+  display: block;
+  height: 36px;
+  border-radius: var(--r1);
+  background: linear-gradient(var(--sw), var(--sw)), var(--checker-b);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.lb-swatch__label {
+  font-size: var(--fs-10);
+  color: var(--text-2);
+  padding: 0 var(--s2);
+}
+
+.lb-swatch--add {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-3);
+  font-size: var(--fs-14);
+}
+
+.lb-swatch-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+  width: 232px;
+}
+
+.lb-swatch-edit__foot {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ------------------------------------------------------------ url + drop */
+
+.lb-url {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+  width: 300px;
+}
+
+.lb-url__foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lb-drop {
+  position: absolute;
+  inset: var(--s8);
+  z-index: var(--z-raised);
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed var(--accent);
+  border-radius: var(--r4);
+  background: color-mix(in srgb, var(--accent-soft) 70%, transparent);
+  pointer-events: none;
+}
+
+.lb-drop__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  padding: var(--s8) var(--s12);
+  border-radius: var(--r-pill);
+  background: var(--raised);
+  box-shadow: var(--shadow-raised);
+  font-size: var(--fs-13);
+  color: var(--accent-ink);
+}

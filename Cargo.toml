@@ -1,0 +1,92 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/kaer-core",
+  "crates/kaer-store",
+  "crates/kaer-render",
+  "crates/kaer-export",
+  "crates/kaer-skills",
+  "crates/kaer-mcp",
+  "crates/kaer-agent",
+  "crates/kaer-engine",
+  "crates/kaer-server",
+  "crates/kaer-cli",
+]
+# The desktop shell is its own workspace (Tauri needs platform webview libraries).
+exclude = ["apps/studio/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/kaer-ai/kaer-studio"
+authors = ["Kaer Studio contributors"]
+rust-version = "1.85"
+
+[workspace.dependencies]
+# internal
+kaer-core = { path = "crates/kaer-core" }
+kaer-store = { path = "crates/kaer-store" }
+kaer-render = { path = "crates/kaer-render" }
+kaer-export = { path = "crates/kaer-export" }
+kaer-skills = { path = "crates/kaer-skills" }
+kaer-mcp = { path = "crates/kaer-mcp" }
+kaer-agent = { path = "crates/kaer-agent" }
+kaer-engine = { path = "crates/kaer-engine" }
+kaer-server = { path = "crates/kaer-server" }
+
+# shared
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures = "0.3"
+parking_lot = "0.12"
+indexmap = { version = "2", features = ["serde"] }
+fastrand = "2"
+base64 = "0.22"
+blake3 = "1"
+rayon = "1"
+lru = "0.12"
+directories = "6"
+svgtypes = "0.15"
+resvg = "0.45"
+usvg = "0.45"
+tiny-skia = "0.11"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+png = "0.17"
+gif = "0.13"
+rusqlite = { version = "0.32", features = ["bundled"] }
+include_dir = "0.7"
+rust-embed = "8"
+axum = { version = "0.8", features = ["ws", "multipart"] }
+tower-http = { version = "0.6", features = ["cors"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+clap = { version = "4", features = ["derive"] }
+async-trait = "0.1"
+mime_guess = "2"
+percent-encoding = "2"
+
+[profile.dev]
+# Fast incremental builds; optimize heavy deps so rendering stays usable in dev.
+debug = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# "*" covers dependencies only, not workspace members: optimize the renderer
+# too, so frames, previews and exports in debug builds and `cargo test` run
+# near release speed (at the cost of a slower compile of this one crate).
+[profile.dev.package.kaer-render]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "unwind"

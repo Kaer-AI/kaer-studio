@@ -1,0 +1,25 @@
+[package]
+name = "kaer-store"
+description = "Kaer Studio storage: workspace, project databases and content-addressed assets."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+kaer-core.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+blake3.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+mime_guess.workspace = true
+image.workspace = true
+lru.workspace = true
+fastrand.workspace = true
+getrandom = "=0.2.17"
+
+[dev-dependencies]
+tempfile = "3"

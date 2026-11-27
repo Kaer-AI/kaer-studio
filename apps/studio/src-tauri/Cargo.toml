@@ -1,0 +1,59 @@
+[package]
+name = "kaer-studio-app"
+description = "Kaer Studio desktop shell: runs the engine and the local server in-process and opens the studio window."
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/kaer-ai/kaer-studio"
+authors = ["Kaer Studio contributors"]
+default-run = "kaer-studio-app"
+publish = false
+
+# Its own workspace: the root workspace excludes this crate (Tauri needs the
+# platform webview libraries, which the engine crates do not).
+[workspace]
+
+[lib]
+name = "kaer_studio_app"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "kaer-studio-app"
+path = "src/main.rs"
+
+[features]
+# Embed the built UI (apps/studio/dist) in the server. On for release builds
+# (`tauri build` runs `npm run build` first); `npm run app:dev` turns it off
+# because the dev window loads the UI from Vite.
+default = ["bundle-ui"]
+bundle-ui = ["kaer-server/embed-ui"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.4", features = [] }
+
+[dependencies]
+kaer-core = { path = "../../../crates/kaer-core" }
+kaer-engine = { path = "../../../crates/kaer-engine" }
+kaer-server = { path = "../../../crates/kaer-server" }
+kaer-store = { path = "../../../crates/kaer-store" }
+tauri = { version = "2.12.5", features = [] }
+tauri-plugin-single-instance = "2.5.4"
+tauri-plugin-opener = "2.7.2"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "macros"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+serde_json = "1"
+anyhow = "1"
+
+[profile.dev]
+debug = 1
+
+# Keep rendering usable in debug builds (same as the root workspace).
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "debuginfo"
