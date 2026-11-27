@@ -3,6 +3,7 @@ name = "kaer-studio-cli"
 description = "kaer-studio: run Kaer Studio headless, as an MCP server (stdio), or call its tools from scripts."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true

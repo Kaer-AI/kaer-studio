@@ -3,6 +3,7 @@ name = "kaer-render"
 description = "Kaer Studio rendering: scene to SVG, rasterisation, geometry, contact sheets and the paint engine."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true

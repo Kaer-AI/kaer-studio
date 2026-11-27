@@ -3,6 +3,7 @@ name = "kaer-skills"
 description = "Kaer Studio skills: built-in, user and project SKILL.md folders."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true

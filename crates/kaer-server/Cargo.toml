@@ -3,6 +3,7 @@ name = "kaer-server"
 description = "Kaer Studio local HTTP server: MCP over HTTP, the app API, the event WebSocket, assets and the UI."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true

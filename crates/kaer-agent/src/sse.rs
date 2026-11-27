@@ -127,12 +127,9 @@ impl SseParser {
                 self.data.push_str(&String::from_utf8_lossy(value));
                 self.has_data = true;
             }
-            b"id" => {
-                if !value.contains(&0) {
-                    self.id = Some(String::from_utf8_lossy(value).into_owned());
-                }
-            }
-            _ => {} // `retry` and unknown fields are ignored
+            // An id containing NUL is ignored, like `retry` and unknown fields.
+            b"id" if !value.contains(&0) => self.id = Some(String::from_utf8_lossy(value).into_owned()),
+            _ => {}
         }
     }
 

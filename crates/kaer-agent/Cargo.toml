@@ -3,6 +3,7 @@ name = "kaer-agent"
 description = "Kaer Studio built-in assistant: provider clients and the tool-use loop."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true

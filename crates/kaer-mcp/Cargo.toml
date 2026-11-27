@@ -3,6 +3,7 @@ name = "kaer-mcp"
 description = "Model Context Protocol for Kaer Studio: server, client and connection hub."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true

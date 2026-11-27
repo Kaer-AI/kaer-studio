@@ -38,13 +38,11 @@ kaer-server = { path = "crates/kaer-server" }
 # shared
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-thiserror = "2"
 anyhow = "1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 tokio = { version = "1", features = ["full"] }
 tokio-util = "0.7"
-tokio-stream = { version = "0.1", features = ["sync"] }
 futures = "0.3"
 parking_lot = "0.12"
 indexmap = { version = "2", features = ["serde"] }
@@ -53,11 +51,8 @@ base64 = "0.22"
 blake3 = "1"
 rayon = "1"
 lru = "0.12"
-directories = "6"
 svgtypes = "0.15"
 resvg = "0.45"
-usvg = "0.45"
-tiny-skia = "0.11"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
 png = "0.17"
 gif = "0.13"

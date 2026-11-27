@@ -3,6 +3,7 @@ name = "kaer-engine"
 description = "Kaer Studio engine: sessions, the tool catalog and its handlers, scene cache and commits, events, jobs, reviews, skills, external MCP servers and the built-in assistant."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true
